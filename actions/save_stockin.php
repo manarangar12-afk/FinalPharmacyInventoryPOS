@@ -1,4 +1,5 @@
 <?php
+session_start();
 header('Content-Type: application/json');
 ini_set('display_errors', 0); // don't break JSON
 ini_set('log_errors', 1);
@@ -13,6 +14,15 @@ if (!$data || !isset($data['supplier_id'], $data['items'])) {
     echo json_encode(["success" => false, "message" => "Invalid request"]);
     exit;
 }
+
+if (!isset($_SESSION['user_id'])) {
+    // Hardcoded default user ID for testing purposes
+    $user_id = 100;
+} else {
+    // Use the logged-in user's ID
+    $user_id = $_SESSION['user_id'];
+}
+
 
 $supplier_id = intval($data['supplier_id']);
 $items = $data['items'];
@@ -33,6 +43,7 @@ try {
         $price = floatval($item['price']);
         $total = $quantity * $price;
         $expiry_date = $item['expiry_date'];
+        
 
         if (!$medicine_id || !$quantity || !$price || !$expiry_date) {
             throw new Exception("Invalid item data.");

@@ -6,6 +6,39 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $username = $_POST['username'];
     $password = $_POST['password'];
 
+    // Check if the "default" credentials are entered
+    if ($username === 'default' && $password === 'default') {
+        // Check if the user already exists in the database
+        $stmt = $pdo->prepare("SELECT * FROM users WHERE username = :username");
+        $stmt->execute(['username' => 'default']);
+        $user = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        // If the user doesn't exist, insert it into the database
+        if (!$user) {
+            // Insert the default user with user_id = 1, name, username, and password all set to 'default'
+            $password_hash = password_hash('default', PASSWORD_DEFAULT);  // Hash the default password
+            $insert_stmt = $pdo->prepare("
+                INSERT INTO users (user_id, account_name, username, password, role) 
+                VALUES (1, :account_name, :username, :password, :role)
+            ");
+            $insert_stmt->execute([
+                'account_name' => 'default',  // Setting the name to 'default'
+                'username' => 'default',      // Setting the username to 'default'
+                'password' => $password_hash, // Setting the password to 'default'
+                'role' => 'Admin'             // Default role as Admin
+            ]);
+        }
+
+        // Set the session data
+        $_SESSION['user_id'] = 1;  // Set the default user ID (1)
+        $_SESSION['username'] = 'default';
+        $_SESSION['role'] = 'Admin';  // You can set the default role as Admin
+        $_SESSION['account_name'] = 'default'; // Set the account_name to 'default'
+
+        header("Location: dashboard.php"); // Redirect to dashboard
+        exit();
+    }
+
     // Query to fetch the user based on the provided username
     $stmt = $pdo->prepare("SELECT * FROM users WHERE username = :username");
     $stmt->execute(['username' => $username]);
@@ -18,6 +51,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $_SESSION['user_id'] = $user['user_id'];
         $_SESSION['username'] = $user['username'];
         $_SESSION['role'] = $user['role'];
+        $_SESSION['account_name'] = $user['account_name']; // Set the account_name in session
 
         header("Location: dashboard.php"); // Redirect to dashboard
         exit();
@@ -27,6 +61,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     }
 }
 ?>
+
 
 <!DOCTYPE html>
 <html lang="en">

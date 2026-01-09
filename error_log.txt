@@ -1,0 +1,6 @@
+[09-Jan-2026 21:39:49 Europe/Berlin] PHP Notice:  Undefined variable: _SESSION in C:\xampp\htdocs\pharmacyInventoryPOS-finals\actions\save_stockin.php on line 19
+[09-Jan-2026 21:40:06 Europe/Berlin] PHP Notice:  Undefined variable: _SESSION in C:\xampp\htdocs\pharmacyInventoryPOS-finals\actions\save_stockin.php on line 19
+[09-Jan-2026 21:40:46 Europe/Berlin] PHP Notice:  Undefined variable: _SESSION in C:\xampp\htdocs\pharmacyInventoryPOS-finals\actions\save_stockin.php on line 19
+[09-Jan-2026 21:42:25 Europe/Berlin] PHP Notice:  Undefined variable: _SESSION in C:\xampp\htdocs\pharmacyInventoryPOS-finals\actions\save_stockin.php on line 19
+[09-Jan-2026 21:47:17 Europe/Berlin] PHP Notice:  Undefined variable: _SESSION in C:\xampp\htdocs\pharmacyInventoryPOS-finals\actions\save_stockin.php on line 24
+[09-Jan-2026 21:48:14 Europe/Berlin] PHP Notice:  Undefined variable: _SESSION in C:\xampp\htdocs\pharmacyInventoryPOS-finals\actions\save_stockin.php on line 24
